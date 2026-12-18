@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Photo credits | The Last Train</title>
+        <style>
+            * {
+                box-sizing: border-box
+            }
+
+            html {
+                background: #0d1111;
+                color: #e6e5dc;
+                color-scheme: dark
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: Arial,Helvetica,sans-serif;
+                background: #0d1111
+            }
+
+            a {
+                color: inherit
+            }
+
+            a:focus-visible {
+                outline: 2px solid #d8e3a4;
+                outline-offset: 4px
+            }
+
+            header {
+                min-height: 65px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 16px 4vw;
+                border-bottom: 1px solid #323a35;
+                background: #111615
+            }
+
+            header a {
+                text-decoration: none
+            }
+
+            .brand {
+                font-family: monospace;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: .16em;
+                display: flex;
+                align-items: center;
+                gap: 12px
+            }
+
+            .brand span {
+                display: inline-block;
+                width: 11px;
+                height: 11px;
+                background: #c6d396;
+                box-shadow: 0 0 14px #9ea96b77;
+                border-radius: 50%
+            }
+
+            .topnav {
+                font-family: monospace;
+                font-size: 13px;
+                color: #bec6b4
+            }
+
+            .topnav:hover,footer a:hover {
+                color: #f4f8d7
+            }
+
+            .scene {
+                display: grid;
+                grid-template-columns: minmax(0,1.28fr) minmax(340px,1fr);
+                min-height: calc(100vh - 114px)
+            }
+
+            .photo {
+                position: relative;
+                min-height: 580px;
+                overflow: hidden;
+                background: #202722;
+                margin: 0
+            }
+
+            .photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                position: absolute;
+                inset: 0;
+                filter: brightness(.74) saturate(.65) contrast(1.08)
+            }
+
+            .photo:after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: linear-gradient(180deg,rgba(9,15,13,.23),transparent 22%,transparent 66%,rgba(9,13,11,.75)),linear-gradient(90deg,transparent 78%,#0d111140)
+            }
+
+            .photo figcaption {
+                position: absolute;
+                z-index: 1;
+                bottom: 26px;
+                left: 27px;
+                right: 26px;
+                font-family: monospace;
+                font-size: 12px;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                color: #edefde;
+                line-height: 1.5;
+                text-shadow: 0 2px 7px #000
+            }
+
+            .copy {
+                max-width: 660px;
+                width: 100%;
+                padding: clamp(36px,5vw,80px) clamp(28px,4.6vw,72px);
+                align-self: center
+            }
+
+            .location {
+                font: 13px/1.5 monospace;
+                color: #a6b298;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                margin: 0 0 18px
+            }
+
+            .location:before {
+                content: "";
+                display: inline-block;
+                width: 24px;
+                height: 1px;
+                background: #a6b298;
+                margin-right: 10px;
+                vertical-align: middle
+            }
+
+            h1 {
+                font: normal clamp(43px,5.4vw,80px)/.99 Georgia,serif;
+                letter-spacing: -.055em;
+                margin: 0 0 22px;
+                color: #f2f0e7
+            }
+
+            p {
+                font-size: 16px;
+                line-height: 1.7;
+                color: #c4c9c0;
+                margin: 0 0 15px
+            }
+
+            .choices {
+                margin-top: 29px;
+                padding-top: 23px;
+                border-top: 1px solid #374039
+            }
+
+            .prompt {
+                font: 12px monospace;
+                letter-spacing: .18em;
+                color: #aeb9a5;
+                margin-bottom: 13px
+            }
+
+            .choice {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 15px 16px;
+                border: 1px solid #526052;
+                background: #1b251e;
+                text-decoration: none;
+                color: #e8eddb;
+                margin: 9px 0;
+                font-size: 15px;
+                line-height: 1.4;
+                transition: background .2s,border-color .2s
+            }
+
+            .choice:before {
+                content: "";
+                height: 7px;
+                width: 7px;
+                border: 1px solid #b1be93;
+                flex: 0 0 7px
+            }
+
+            .choice:hover {
+                background: #344437;
+                border-color: #b1be93
+            }
+
+            .choice:hover:before {
+                background: #b1be93
+            }
+
+            footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+                min-height: 49px;
+                padding: 12px 4vw;
+                color: #a7b0a2;
+                font: 12px/1.5 monospace;
+                border-top: 1px solid #323a35
+            }
+
+            footer a {
+                color: #aeb9a5;
+                text-underline-offset: 3px
+            }
+
+            .ending-reality .photo img {
+                filter: brightness(.91) saturate(.85)
+            }
+
+            .ending-neighborhood .photo img {
+                filter: saturate(.66) brightness(.83) contrast(.95)
+            }
+
+            .ending-nowhere .photo img {
+                filter: brightness(.63) saturate(.45)
+            }
+
+            .ending-nowhere .location {
+                color: #e1aaa2
+            }
+
+            .ending-neighborhood .location {
+                color: #d8bd90
+            }
+
+            .credits {
+                max-width: 850px;
+                margin: 0 auto;
+                padding: 50px 24px
+            }
+
+            .credits h1 {
+                font-size: 52px
+            }
+
+            .credits li {
+                margin-bottom: 23px;
+                line-height: 1.65
+            }
+
+            .credits a {
+                color: #d6dfb4
+            }
+
+            @media(max-width:800px) {
+                .scene {
+                    display: block
+                }
+
+                .photo {
+                    min-height: 0;
+                    height: 48vh;
+                    height: 48svh;
+                    max-height: 530px
+                }
+
+                .photo figcaption {
+                    left: 18px;
+                    bottom: 18px
+                }
+
+                .copy {
+                    max-width: none;
+                    padding: 32px 24px 42px
+                }
+
+                h1 {
+                    font-size: 52px
+                }
+
+                header {
+                    padding: 16px 20px
+                }
+
+                .brand {
+                    font-size: 13px
+                }
+
+                footer {
+                    padding: 12px 20px
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                .choice {
+                    transition: none
+                }
+            }
+        </style>
+    </head>
+    <body class="">
+        <header>
+            <a class="brand" href="index.html"><span></span>THE LAST TRAIN</a>
+            <a class="topnav" href="index.html">Restart story</a>
+        </header>
+        <main class="credits">
+            <h1>Photo credits</h1>
+            <p>All nine images are real photographs sourced from Wikimedia Commons. They are used as fictional locations; the original photographs are resized for the web and displayed with cropping and color/brightness adjustments.</p>
+            <ul>
+                <li><a href="https://commons.wikimedia.org/wiki/File:11th_Street_Morning_%2853942208116%29.jpg">11th Street Morning (53942208116).jpg</a><br>Eden, Janine and Jim from New York City · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Empty_Roads_%28Unsplash%29.jpg">Empty Roads (Unsplash).jpg</a><br>Julien R djulien · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Empty_metro_tunnel_%289594486%29.jpg">Empty metro tunnel (9594486).jpg</a><br>Simon Law from Montréal, QC, Canada · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Empty_subway_in_NYC.jpg">Empty subway in NYC.jpg</a><br>Beau Wade (absolutewade) · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Empty_subway_platform_%28Unsplash%29.jpg">Empty subway platform (Unsplash).jpg</a><br>Daniel von Appen daniel_von_appen · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Forest_Hill_Drive_in_proposed_Siegfried_Drive_Historic_District%2C_Amherst%2C_New_York_-_20210315.jpg">Forest Hill Drive in proposed Siegfried Drive Historic District, Amherst, New York - 20210315.jpg</a><br>Andre Carrotflower · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Forgotten_Memories_of_Exploring_a_Liminal_Space.jpg">Forgotten Memories of Exploring a Liminal Space.jpg</a><br>SavidgeMichael · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Liminal_shopping_mall.jpg">Liminal shopping mall.jpg</a><br>Jacob · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:11._Station_Being_Pumped_out_(8152151223).jpg">11. Station Being Pumped out (8152151223).jpg</a><br>MTA New York City Transit / Leonard Wiggins · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+            </ul>
+            <a class="choice" href="index.html">Return to the story</a>
+        </main>
+        <footer>
+            <span>THE LAST TRAIN &nbsp; / &nbsp; An interactive story</span>
+            <a href="credits.html">Photo credits</a>
+        </footer>
+    </body>
+</html>
